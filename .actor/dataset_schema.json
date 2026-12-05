@@ -1,0 +1,85 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "output": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "output",
+        "example": "name,age\nAnn,30\nBob,25"
+      },
+      "fromFormat": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "fromFormat",
+        "example": "json"
+      },
+      "toFormat": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "toFormat",
+        "example": "csv"
+      },
+      "records": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "records",
+        "example": 2
+      },
+      "characters": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "characters",
+        "example": 22
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "output",
+          "fromFormat",
+          "toFormat",
+          "records",
+          "characters"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "output": {
+            "label": "output"
+          },
+          "fromFormat": {
+            "label": "fromFormat"
+          },
+          "toFormat": {
+            "label": "toFormat"
+          },
+          "records": {
+            "label": "records"
+          },
+          "characters": {
+            "label": "characters"
+          }
+        }
+      }
+    }
+  }
+}
