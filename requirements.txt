@@ -1,0 +1,7 @@
+apify>=2.0,<4
+fastmcp>=2.10,<4
+uvicorn>=0.30
+xmltodict==0.13.0
+PyYAML==6.0.2
+tomli==2.0.1
+tomli-w==1.0.0
