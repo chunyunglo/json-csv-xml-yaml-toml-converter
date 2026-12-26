@@ -1,0 +1,83 @@
+{
+  "title": "JSON CSV XML YAML TOML Data Format Converter",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "data": {
+      "title": "Data",
+      "type": "string",
+      "editor": "textarea",
+      "description": "The text to convert (max 2,000,000 characters).",
+      "prefill": "[{\"name\":\"Ann\",\"age\":30},{\"name\":\"Bob\",\"age\":25}]"
+    },
+    "fromFormat": {
+      "title": "Source format",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "json",
+        "jsonl",
+        "csv",
+        "xml",
+        "yaml",
+        "toml"
+      ],
+      "default": "json",
+      "description": "Format of the text in the data field."
+    },
+    "toFormat": {
+      "title": "Target format",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "json",
+        "jsonl",
+        "csv",
+        "xml",
+        "yaml",
+        "toml"
+      ],
+      "default": "csv",
+      "description": "Format to convert the data into."
+    },
+    "indent": {
+      "title": "JSON indent",
+      "type": "integer",
+      "editor": "number",
+      "default": 2,
+      "description": "Spaces of indentation for JSON output (0 to 8). Use 0 for compact single-line JSON."
+    },
+    "csvDelimiter": {
+      "title": "CSV delimiter",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "comma",
+        "semicolon",
+        "tab",
+        "pipe"
+      ],
+      "default": "comma",
+      "description": "Delimiter used when reading or writing CSV."
+    },
+    "inferTypes": {
+      "title": "Infer CSV types",
+      "type": "boolean",
+      "editor": "checkbox",
+      "default": false,
+      "description": "When reading CSV, turn values like 30, 1.5, true and false into numbers and booleans instead of strings."
+    },
+    "xmlRootName": {
+      "title": "XML root element name",
+      "type": "string",
+      "editor": "textfield",
+      "default": "root",
+      "description": "Name of the wrapper element used when the data has no single root (XML output only)."
+    }
+  },
+  "required": [
+    "data",
+    "fromFormat",
+    "toFormat"
+  ]
+}
